@@ -24,18 +24,16 @@ The corresponding live labels use the `factory:` prefix, for example
 
 ---
 
-## Example entry (delete this)
-
-## FQ-142: Expired tokens return 500 instead of 401
+## FQ-1: Add a persistent light and dark theme toggle
 - disposition: ready-to-implement
-- source: https://github.com/owner/repo/issues/142
-- last_triaged: 2026-08-16
-- repro: confirmed
-- files_expected: src/auth/verify.ts, src/auth/verify.test.ts
-- load_bearing: true
-- gate_level: deep
-- done_when: `verify.test.ts` has a case for an expired token asserting a 401 response, it fails on `main`, and it passes after the change
+- source: https://github.com/oguzy/factory-demo/issues/1
+- last_triaged: 2026-12-25
+- repro: not-attempted (feature request, not a bug)
+- files_expected: app/layout.tsx, app/globals.css, components/theme-toggle.tsx, lib/theme.ts, lib/theme.test.ts
+- load_bearing: false
+- gate_level: full
+- done_when: (1) new `lib/theme.test.ts` fails without the change and passes with it, covering: no stored or invalid choice follows system light/dark, a stored light/dark choice overrides the system, and an explicit choice is written to local storage and read back; (2) `gates.sh full` reports `status=GREEN`; (3) manual checks at 375px and 1440px confirm that the header control works by keyboard with an accessible name and visible focus, the choice survives reload, no wrong-theme flash occurs on load, both nav links remain usable, and TMDB attribution stays visible
 - confidence: high
-- notes: `src/auth/**` is load-bearing, so this cannot be auto-implemented despite being simple. Route through factory-spec or implement with a forced human read.
+- notes: Vitest runs in a Node environment with no DOM library installed, and package manifests are load-bearing. Keep resolution and persistence in pure functions with injected storage so they can be tested without a new dependency.
 
 ---
